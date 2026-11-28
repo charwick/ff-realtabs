@@ -13,6 +13,7 @@
 	--tab-border-radius: 6px !important;
 	--toolbar-background-color: #E7EDF2 !important;
 	--tab-text-color: #FFF !important;
+	--tab-text-color-selected: #000 !important;
 	--tab-text-color-hover: #FFF !important;
 	--opacity-deemphasized-strong: 0.7 !important;
 	--urlbar-background-color: #FFF !important;
@@ -20,13 +21,14 @@
 	--button-background-color-ghost-hover: rgb(0 0 0 / 10%) !important;
 	--button-background-color-ghost-active: rgb(0 0 0 / 20%) !important;
 	--focus-outline-color: #07D !important;
-} 
+}
 :-moz-window-inactive .tab-content { opacity: 0.85; }
 .toolbar-items { --toolbarbutton-icon-fill: rgb(255 255 255 / 0.8); }
 #titlebar {
 	background-image: linear-gradient(rgb(255 255 255 / 7.5%),transparent);
 	z-index: 999;
 }
+.titlebar-spacer { width: 20px; }
 #nav-bar {
 	background-image: linear-gradient(transparent,rgb(0 0 0 / 15%));
 	--toolbarbutton-hover-background: rgb(0 0 0 / 10%) !important;
@@ -37,6 +39,9 @@
 #navigator-toolbox {
 	border-bottom: 1px solid #889 !important;
 	background: #2B3F4F linear-gradient(rgb(255 255 255 / 0.1), transparent, rgb(0 0 0 / 0.1));
+}
+html[privatebrowsingmode] #navigator-toolbox {
+	background-color: #4d3973;
 }
 
 .tab-background, #firefox-view-button[open] image {
@@ -74,6 +79,12 @@ tabbrowser-tab {
 	border-radius: 0 !important;
 	border-left: 1px solid rgb(255 255 255 / 10%) !important;
 	border-top: none !important;
+}
+pinned-tabs-container tab:first-child .tab-background:not([selected], [multiselected]) {
+	border-left: none !important;
+}
+.tabbrowser-tab:not(:hover) > .tab-stack > .tab-content .tab-icon-image:not([selected], [multiselected]) {
+	opacity: 1 !important;
 }
 [brighttext="true"] .tab-background:is([selected], [multiselected]) {
 	--lwt-tabs-border-color: rgb(255 255 255 / 50%) !important;
