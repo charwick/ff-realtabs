@@ -1,6 +1,6 @@
 # Real Tabs Userchrome for Firefox
 
-This is a pair of CSS files to correct several modish shortcomings of Firefox's Proton (v89-current) interface that did not previously exist in the Australis (v29-56) and Photon (v57-88) interfaces. It features:
+This is a pair of CSS files to correct several modish shortcomings of Firefox's Nova (v157-current) interface that did not previously exist in the Australis (v29-56) and Photon (v57-88) interfaces. It features:
 
 * Contrast between functional areas – viz. active and inactive tabs, and the preferences sidebar – a nice feature of the Photon era that's been squeezed out by Light/Dark modes
 * Crisp 1px borders and inset shadow for contrast on text boxes
@@ -8,9 +8,9 @@ This is a pair of CSS files to correct several modish shortcomings of Firefox's 
 * Connection of functional elements – viz. the tab to the titlebar, as opposed to Proton's disconnected floating tabs
 * Gentle gradients and highlights
 
-This userchrome is intended to be used with the [Firefox Colors plugin](https://addons.mozilla.org/en-US/firefox/addon/firefox-color/) and [this theme](https://color.firefox.com/?theme=XQAAAAIPAQAAAAAAAABBKYhm849SCia2CaaEGccwS-xMDPsquqWmWr6U_-J9Sk2zluBv0zSwMyKaAShHBfVaSjHe4S-QTZGGSWTDW3GJBaw52IuYFpk7GR12YCt7svbegS0W-lRKiZhfzG14OaRI3_gMy_gA0MF_nsUePY6mp_9pQVs8-Tr3k8GTtrj4zQB4czyVQlUKovwZ9JwdJMhwgAZzwiY6Y1j9h6cFOtjG8ahrCjP7213g) but of course it'll look fine with a wide variety of colors.
-
 If you find bugs or want to suggest improvements, feel free to open an issue or submit a pull request.
+
+Revision 13 supports the new Nova userchrome (v157+) and no longer requires the Firefox Colors extension. Smart windows are not yet supported, and the preferences page has yet to be updated.
 
 ### [See what it looks like](https://twitter.com/C_Harwick/status/1740066979963400220).
 

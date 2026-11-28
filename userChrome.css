@@ -1,8 +1,5 @@
 /* REAL TABS IN FIREFOX
-	Revision 12
-	Intended to be used with the Firefox Colors plugin (https://addons.mozilla.org/en-US/firefox/addon/firefox-color/)
-	and this theme (https://color.firefox.com/?theme=XQAAAAIPAQAAAAAAAABBKYhm849SCia2CaaEGccwS-xMDPsquqWmWr6U_-J9Sk2zluBv0zSwMyKaAShHBfVaSjHe4S-QTZGGSWTDW3GJBaw52IuYFpk7GR12YCt7svbegS0W-lRKiZhfzG14OaRI3_gMy_gA0MF_nsUePY6mp_9pQVs8-Tr3k8GTtrj4zQB4czyVQlUKovwZ9JwdJMhwgAZzwiY6Y1j9h6cFOtjG8ahrCjP7213g)
-	But of course the colors can be modified.
+	Revision 13
 	If you find bugs or want to suggest improvements, open an issue at https://github.com/charwick/ff-realtabs
 
 	1. Navigate to about:config
@@ -14,20 +11,33 @@
 :root {
 	--inactive-titlebar-opacity: 1 !important;
 	--tab-border-radius: 6px !important;
+	--toolbar-background-color: #E7EDF2 !important;
+	--tab-text-color: #FFF !important;
+	--tab-text-color-hover: #FFF !important;
+	--opacity-deemphasized-strong: 0.7 !important;
+	--urlbar-background-color: #FFF !important;
+	--toolbarbutton-icon-fill: #103043 !important;
+	--button-background-color-ghost-hover: rgb(0 0 0 / 10%) !important;
+	--button-background-color-ghost-active: rgb(0 0 0 / 20%) !important;
+	--focus-outline-color: #07D !important;
 } 
-:-moz-window-inactive .tab-content { opacity: 0.7; }
+:-moz-window-inactive .tab-content { opacity: 0.85; }
+.toolbar-items { --toolbarbutton-icon-fill: rgb(255 255 255 / 0.8); }
 #titlebar {
 	background-image: linear-gradient(rgb(255 255 255 / 7.5%),transparent);
 	z-index: 999;
 }
 #nav-bar {
-	background-image: linear-gradient(transparent,rgb(0 0 0 / 10%)) !important;
+	background: #2B3F4F linear-gradient(transparent,rgb(0 0 0 / 10%));
 	--toolbarbutton-hover-background: rgb(0 0 0 / 10%) !important;
 	--toolbarbutton-active-background: rgb(0 0 0 / 20%) !important;
 	border-top: none !important;
 	box-shadow: 0 -1px 0 rgb(0 0 0 / 20%);
 }
-#navigator-toolbox { border-bottom: 1px solid #889 !important; }
+#navigator-toolbox {
+	border-bottom: 1px solid #889 !important;
+	background: #2B3F4F linear-gradient(rgb(255 255 255 / 0.1), transparent);
+}
 
 .tab-background, #firefox-view-button[open] image {
 	border-radius: var(--tab-border-radius) var(--tab-border-radius) 0 0 !important; /* Connected */
@@ -36,7 +46,7 @@
 	background-clip: padding-box;
 }
 [selected] .tab-content, [multiselected] .tab-content {
-	text-shadow: 0 1px 0 rgb(255 255 255 / 50%);
+	text-shadow: 0 1px 0 rgb(255 255 255 / 60%);
 }
 .tab-content:not([selected], [multiselected]) {
 	text-shadow: 0 -1px 0 rgb(0 0 0 / 50%);
@@ -52,16 +62,18 @@ tabbrowser-tab {
 .tab-background:is([selected], [multiselected]), #firefox-view-button[open] image {
 	--lwt-tabs-border-color: rgb(0 0 0 / 50%) !important;
 	box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%) !important; /* , 0 3px 3px rgb(0 0 0 / 30%) */
-	background-image: linear-gradient(rgb(255 255 255 / 50%),transparent);
+	background: var(--toolbar-background-color) linear-gradient(rgb(255 255 255 / 0.5),transparent) !important;
 	z-index: 100;
-	border: 1px solid rgb(0 0 0 / 25%);
-	border-bottom: none;
+	border: 1px solid rgb(0 0 0 / 25%) !important;
+	border-bottom: none !important;
+	background-clip: content-box !important;
 }
 .tab-content { z-index: 101; }
 .tab-content[pinned] { padding: 7.25px 10px !important; }
 .tab-background:not([selected], [multiselected]) {
 	border-radius: 0 !important;
-	border-left: 1px solid rgb(255 255 255 / 10%);
+	border-left: 1px solid rgb(255 255 255 / 10%) !important;
+	border-top: none !important;
 }
 [brighttext="true"] .tab-background:is([selected], [multiselected]) {
 	--lwt-tabs-border-color: rgb(255 255 255 / 50%) !important;
@@ -85,7 +97,7 @@ tab[selected] + tab .tab-background {
 		bottom: 0 !important;
 		pointer-events: none !important;
 		clip-path: inset(0);
-		box-shadow: 0px -1px rgb(0 0 0 / 25%) inset, 0 0 0 var(--tab-border-radius) var(--tab-selected-bgcolor) !important;
+		box-shadow: 0 -1px rgb(0 0 0 / 25%) inset, 0 0 0 var(--tab-border-radius) var(--toolbar-background-color) !important;
 	}
 	&::before {
 		border-bottom-right-radius: var(--tab-border-radius) !important;
@@ -123,11 +135,12 @@ tab[selected] + tab .tab-background {
 	bottom: 12px;
 	background: none !important;
 }
+.tab-context-line { width: 100% !important; }
 .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line::after {
 	content: '~';
 	display: block;
 	margin: 0 auto;
-	color: rgb(0 0 0 / 75%);
+	color: rgb(0 0 0 / 70%);
 }
 
 #TabsToolbar { z-index: 999; }
